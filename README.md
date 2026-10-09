@@ -2,7 +2,7 @@
 
 Workflow, SLA and risk platform for operations teams. Ten Excel trackers became one tracked thread.
 
-Designed and built by **Ujjawal Agarwal** during an internship at Accenture, solo, in about two months. This public version uses sample data only and contains no client names, systems or procedures.
+Designed by **Ujjawal Agarwal** during an internship at Accenture: he mapped the process, designed the workflow, routing, SLA logic, automation and risk model, and built the product solo with Claude and Copilot in about two months. This public version uses sample data only and contains no client names, systems or procedures.
 
 ## What is in the demo
 

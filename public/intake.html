@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>WaypointIntake · Plan Services</title>
+<title>CadenceIntake · Plan Services</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--surface2:#f0efed;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.15);--text:#1a1a1a;--text2:#6e6e6a;--text3:#a3a39f;--accent:#1d4ed8;--accent-bg:#eef2ff;--green:#15803d;--green-bg:#f0fdf4;--amber:#b45309;--amber-bg:#fffbeb;--red:#b91c1c;--red-bg:#fef2f2;--purple:#6d28d9;--purple-bg:#f5f3ff;--cyan:#0891b2;--cyan-bg:#ecfeff;--pink:#be185d;--pink-bg:#fdf2f8;--shadow:0 1px 3px rgba(0,0,0,.05);--shadow2:0 8px 30px rgba(0,0,0,.08);--r:8px;--r2:14px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Consolas,monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#111110;--surface:#1c1c1a;--surface2:#252523;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);--text:#ededeb;--text2:#9a9a96;--text3:#5c5c58;--accent:#6d9fff;--accent-bg:rgba(109,159,255,.1);--green:#4ade80;--green-bg:rgba(74,222,128,.07);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.07);--red:#f87171;--red-bg:rgba(248,113,113,.07);--purple:#a78bfa;--purple-bg:rgba(167,139,250,.07);--cyan:#22d3ee;--cyan-bg:rgba(34,211,238,.07);--pink:#f472b6;--pink-bg:rgba(244,114,182,.07)}}
@@ -101,13 +101,45 @@ textarea{resize:vertical;min-height:70px}
 .pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600}
 .auto-save{font-size:10px;color:var(--text3);text-align:center;margin-top:8px}
 @media(max-width:600px){.row,.row3{flex-direction:column;gap:0}}
+
+:root{
+  --bg:#F3F5F8;--surface:#FFFFFF;--surface2:#EEF1F5;--border:#E3E7EE;--border2:#CBD3DE;
+  --text:#0F172A;--text2:#516079;--text3:#8C98AC;
+  --accent:#0D9488;--accent-bg:#E3F5F2;
+  --green:#15803D;--green-bg:#E7F6EC;--amber:#B45309;--amber-bg:#FEF3E2;--red:#C2410C;--red-bg:#FDEBE3;
+  --purple:#6D28D9;--purple-bg:#F1ECFE;--cyan:#0369A1;--cyan-bg:#E6F2FA;--pink:#BE185D;--pink-bg:#FCEAF2;--teal:#0D9488;--teal-bg:#E3F5F2;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 1px 1px rgba(15,23,42,.03);--shadow2:0 18px 40px rgba(15,23,42,.14);
+  --r:10px;--r2:16px;
+  --font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --nav:#0B1324;--nav2:#121C33;--nav-text:#A7B2C6;--nav-dim:#5D6A82;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0A0F1A;--surface:#111827;--surface2:#172033;--border:#1F2A3D;--border2:#2C3A52;
+  --text:#E6EBF3;--text2:#9AA6BA;--text3:#64718A;
+  --accent:#2DD4BF;--accent-bg:rgba(45,212,191,.12);
+  --green:#4ADE80;--green-bg:rgba(74,222,128,.1);--amber:#FBBF24;--amber-bg:rgba(251,191,36,.1);--red:#FB7F5C;--red-bg:rgba(251,127,92,.12);
+  --purple:#A78BFA;--purple-bg:rgba(167,139,250,.1);--cyan:#38BDF8;--cyan-bg:rgba(56,189,248,.1);--pink:#F472B6;--pink-bg:rgba(244,114,182,.1);--teal:#2DD4BF;--teal-bg:rgba(45,212,191,.12);
+  --nav:#060A13;--nav2:#0E1626;
+}}
+html,body{font-family:var(--font)}
+.header{text-align:left;padding:28px 0 8px}
+.header h1{font-size:26px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.header h1 span{color:var(--accent)}
+.cd-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#14B8A6,#0D9488);display:inline-grid;place-items:center}
+.card-hdr{background:var(--surface2)}
+.step-num{background:var(--accent)!important;color:#fff!important}
+.type-item.selected{border-color:var(--accent);background:var(--accent-bg)}
+.btn{border-radius:10px;font-weight:600}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill{border-radius:999px}
+
 </style>
 </head>
 <body>
 <div id="toast-area"></div>
 <div class="page">
   <div class="header">
-    <h1><a href="/" style="color:inherit;text-decoration:none">Way<span>point</span></a> Intake</h1>
+    <h1><a href="/" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="cd-mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5c2-5 4-5 6 0s4 5 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>Cadence</a> <span>Intake</span></h1>
     <p>Plan Services · Implementation Request Submission</p>
   </div>
   <div class="igo-bar unknown" id="igo-bar">
@@ -118,7 +150,7 @@ textarea{resize:vertical;min-height:70px}
 
 <script>
 'use strict';
-var STORAGE_KEY='waypoint_v4';
+var STORAGE_KEY='cadence_v4';
 
 // Storage wrapper -- matches V83 STORE for Chrome file:// compatibility
 var _store={};
@@ -126,9 +158,9 @@ var _storageAvailable=false;
 (function(){
   try{
     if(typeof localStorage==='undefined')return;
-    localStorage.setItem('_waypoint_test','1');
-    var v=localStorage.getItem('_waypoint_test');
-    localStorage.removeItem('_waypoint_test');
+    localStorage.setItem('_cadence_test','1');
+    var v=localStorage.getItem('_cadence_test');
+    localStorage.removeItem('_cadence_test');
     if(v==='1')_storageAvailable=true;
   }catch(e){}
 })();
@@ -300,7 +332,7 @@ function render(){
   // Summary panel
   html+='<div id="summary-panel" style="margin-bottom:14px"></div>';
   html+='<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary" id="btn-submit" style="padding:12px 40px;font-size:14px">Submit Request</button></div>';
-  html+='<div class="auto-save">Shares data with Waypoint via localStorage (waypoint_v4)</div>';
+  html+='<div class="auto-save">Shares data with Cadence via localStorage (cadence_v4)</div>';
   html+='</div></div>';
 
   el.innerHTML=html;

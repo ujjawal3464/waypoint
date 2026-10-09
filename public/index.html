@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Waypoint</title>
-<meta name="description" content="Waypoint turns 10+ Excel trackers into one tracked workflow with SLA clocks, capacity-aware routing and an explainable breach-risk score. A product built by Ujjawal Agarwal.">
+<title>Cadence</title>
+<meta name="description" content="Cadence turns 10+ Excel trackers into one tracked workflow with SLA clocks, capacity-aware routing and an explainable breach-risk score. A product built by Ujjawal Agarwal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a product one-pager read top to bottom. Hero = before/after picture of the workflow; below it, the PM story in order: problem, how it works, metrics, users, decisions, roadmap, pilot. Blue = Waypoint; red/amber/green only for SLA state. */
+/* Layout: a product one-pager read top to bottom. Hero = before/after picture of the workflow; below it, the PM story in order: problem, how it works, metrics, users, decisions, roadmap, pilot. Blue = Cadence; red/amber/green only for SLA state. */
 :root{
   --bg:#F7F7F5; --surface:#FFFFFF; --sunk:#EFEFEB; --ink:#1A1A1A; --muted:#62625E; --line:#E2E2DD;
-  --accent:#1D4ED8; --accent-soft:#E8EEFF; --accent-ink:#FFFFFF;
+  --accent:#0D9488; --accent-soft:#E3F5F2; --accent-ink:#FFFFFF;
   --ok:#15803D; --ok-soft:#E6F6EC; --warn:#B45309; --warn-soft:#FDF1DC; --bad:#B91C1C; --bad-soft:#FCE6E6;
   --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"DM Sans","Segoe UI",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#111110; --surface:#1A1A18; --sunk:#232320; --ink:#EDEDEB; --muted:#A3A39F; --line:#2E2E2B;
-  --accent:#6E93FF; --accent-soft:#1B2547; --accent-ink:#0B1020;
+  --accent:#2DD4BF; --accent-soft:#103A36; --accent-ink:#06201C;
   --ok:#4ADE80; --ok-soft:#14301F; --warn:#F5B454; --warn-soft:#3A2A10; --bad:#F87171; --bad-soft:#3A1616; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#111110; --surface:#1A1A18; --sunk:#232320; --ink:#EDEDEB; --muted:#A3A39F; --line:#2E2E2B;
-  --accent:#6E93FF; --accent-soft:#1B2547; --accent-ink:#0B1020;
+  --accent:#2DD4BF; --accent-soft:#103A36; --accent-ink:#06201C;
   --ok:#4ADE80; --ok-soft:#14301F; --warn:#F5B454; --warn-soft:#3A2A10; --bad:#F87171; --bad-soft:#3A1616; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -207,9 +207,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Waypoint home">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><circle cx="7.5" cy="17" r="2.6" fill="var(--accent-ink)"/><circle cx="18.5" cy="9" r="2.6" fill="var(--accent-ink)"/><path d="M9.6 15.4 16.4 10.6" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
-      Waypoint
+    <a class="brand" href="#top" aria-label="Cadence home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><path d="M5 17c2.5-6.5 5-6.5 8 0s5.5 6.5 8 0" fill="none" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Cadence
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#how">How it works</a><a href="#metrics">Metrics</a><a href="#users">Users</a><a href="#decisions">Decisions</a><a href="#roadmap">Roadmap</a>
@@ -224,7 +224,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <div>
       <span class="eyebrow">Workflow · SLA · Risk for operations teams</span>
       <h1>Ten Excel trackers became <b>one tracked thread.</b></h1>
-      <p class="lede">Waypoint takes a request from a single intake form through six teams, with a live SLA clock at every stage, capacity-aware assignment and a breach-risk score that explains itself. AI suggests the next move; a person confirms it.</p>
+      <p class="lede">Cadence takes a request from a single intake form through six teams, with a live SLA clock at every stage, capacity-aware assignment and a breach-risk score that explains itself. AI suggests the next move; a person confirms it.</p>
       <div class="personas" aria-label="Open the demo as">
         <a class="rec" href="/app?as=leader_tm_l1"><span class="tag">Start here</span><b>Ops leader</b><span>Every queue, SLA risk and recommendation</span></a>
         <a href="/intake"><b>Requester</b><span>File a request once and see its route</span></a>
@@ -251,7 +251,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         </div>
       </div>
       <div class="pane">
-        <div class="pane-h"><b>With Waypoint</b><span>one request, live</span></div>
+        <div class="pane-h"><b>With Cadence</b><span>one request, live</span></div>
         <div class="flow" role="img" aria-label="A request moving from intake through routing, team stages and QA to sign-off">
           <div class="token" aria-hidden="true"></div>
           <div class="track">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Waypoint — Plan Services</title>
+<title>Cadence</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--surface2:#f0efed;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.15);--text:#1a1a1a;--text2:#6e6e6a;--text3:#a3a39f;--accent:#1d4ed8;--accent-bg:#eef2ff;--green:#15803d;--green-bg:#f0fdf4;--amber:#b45309;--amber-bg:#fffbeb;--red:#b91c1c;--red-bg:#fef2f2;--purple:#6d28d9;--purple-bg:#f5f3ff;--cyan:#0891b2;--cyan-bg:#ecfeff;--pink:#be185d;--pink-bg:#fdf2f8;--teal:#0d9488;--teal-bg:#f0fdfa;--shadow:0 1px 3px rgba(0,0,0,.05);--shadow2:0 8px 30px rgba(0,0,0,.08);--r:8px;--r2:14px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Consolas,monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#111110;--surface:#1c1c1a;--surface2:#252523;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);--text:#ededeb;--text2:#9a9a96;--text3:#5c5c58;--accent:#6d9fff;--accent-bg:rgba(109,159,255,.1);--green:#4ade80;--green-bg:rgba(74,222,128,.07);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.07);--red:#f87171;--red-bg:rgba(248,113,113,.07);--purple:#a78bfa;--purple-bg:rgba(167,139,250,.07);--cyan:#22d3ee;--cyan-bg:rgba(34,211,238,.07);--pink:#f472b6;--pink-bg:rgba(244,114,182,.07);--teal:#2dd4bf;--teal-bg:rgba(45,212,191,.07)}}
@@ -136,6 +136,90 @@ textarea{resize:vertical;min-height:60px}
 .gantt-tooltip-id{font-size:13px;font-weight:800;color:#6d8cff}
 .gantt-tooltip-row{display:flex;justify-content:space-between;gap:12px}
 .gantt-tooltip-label{color:#888}
+
+/* ===== Cadence theme layer: overrides the original look, logic untouched ===== */
+:root{
+  --bg:#F3F5F8;--surface:#FFFFFF;--surface2:#EEF1F5;--border:#E3E7EE;--border2:#CBD3DE;
+  --text:#0F172A;--text2:#516079;--text3:#8C98AC;
+  --accent:#0D9488;--accent-bg:#E3F5F2;
+  --green:#15803D;--green-bg:#E7F6EC;--amber:#B45309;--amber-bg:#FEF3E2;--red:#C2410C;--red-bg:#FDEBE3;
+  --purple:#6D28D9;--purple-bg:#F1ECFE;--cyan:#0369A1;--cyan-bg:#E6F2FA;--pink:#BE185D;--pink-bg:#FCEAF2;--teal:#0D9488;--teal-bg:#E3F5F2;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 1px 1px rgba(15,23,42,.03);--shadow2:0 18px 40px rgba(15,23,42,.14);
+  --r:10px;--r2:16px;
+  --font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --nav:#0B1324;--nav2:#121C33;--nav-text:#A7B2C6;--nav-dim:#5D6A82;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0A0F1A;--surface:#111827;--surface2:#172033;--border:#1F2A3D;--border2:#2C3A52;
+  --text:#E6EBF3;--text2:#9AA6BA;--text3:#64718A;
+  --accent:#2DD4BF;--accent-bg:rgba(45,212,191,.12);
+  --green:#4ADE80;--green-bg:rgba(74,222,128,.1);--amber:#FBBF24;--amber-bg:rgba(251,191,36,.1);--red:#FB7F5C;--red-bg:rgba(251,127,92,.12);
+  --purple:#A78BFA;--purple-bg:rgba(167,139,250,.1);--cyan:#38BDF8;--cyan-bg:rgba(56,189,248,.1);--pink:#F472B6;--pink-bg:rgba(244,114,182,.1);--teal:#2DD4BF;--teal-bg:rgba(45,212,191,.12);
+  --nav:#060A13;--nav2:#0E1626;
+}}
+html,body{font-family:var(--font);letter-spacing:-.005em}
+
+/* sidebar: dark rail */
+.sidebar{background:var(--nav);border-right:0;width:232px;padding:6px 10px 10px}
+.sb-brand{padding:14px 8px 14px}
+.sb-brand a{display:flex;align-items:center;gap:10px}
+.sb-brand-name{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.sb-brand-name span{color:#fff}
+.cd-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#14B8A6,#0D9488);display:grid;place-items:center;flex:none}
+.sb-section{color:var(--nav-dim);font-size:9.5px;letter-spacing:.12em;padding:6px 8px;margin-top:14px}
+.sb-item{color:var(--nav-text);border-left:0;border-radius:9px;padding:8px 10px;margin:1px 0;font-size:12.5px}
+.sb-item:hover{background:var(--nav2);color:#fff}
+.sb-item.active{background:rgba(45,212,191,.14);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #2DD4BF}
+.sb-item .sb-icon{color:inherit;opacity:.85}
+.sb-badge-gray{background:var(--nav2);color:var(--nav-text)}
+.sb-badge-red{background:#F97362;color:#1A0A06}
+.sb-team{color:var(--nav-text);border-radius:8px;padding:6px 10px;font-size:12px}
+.sb-team:hover{color:#fff;background:var(--nav2)}
+.sb-team .sb-count{color:var(--nav-dim);font-family:var(--mono)}
+.sidebar .btn,.sidebar button{background:var(--nav2);color:#E6EBF3;border-color:#22304A}
+.sidebar .btn:hover,.sidebar button:hover{border-color:#2DD4BF;color:#fff}
+
+/* topbar */
+.topbar{height:58px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 22px;gap:12px}
+.search{border-radius:999px;background:var(--surface2);border-color:transparent;padding:8px 16px}
+.search:focus{background:var(--surface);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.topbar-btn{border-radius:999px;font-weight:600}
+.persona-sel{border-radius:999px;font-weight:600}
+
+/* canvas */
+.content{padding:22px 26px}
+.panel{border-radius:var(--r2);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.panel-hdr{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px}
+.panel-title{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2)}
+
+/* KPI tiles: big numbers with a coloured top edge */
+.kpi-grid{gap:12px}
+.kpi{border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden;padding-top:16px}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);opacity:.9}
+.kpi:nth-child(3)::before{background:var(--red)}.kpi:nth-child(4)::before{background:var(--amber)}.kpi:nth-child(5)::before{background:var(--purple)}.kpi:nth-child(6)::before{background:var(--cyan)}.kpi:nth-child(7)::before{background:var(--green)}
+.kpi-label{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--text3)}
+.kpi-value{font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* tables */
+.tbl th{background:var(--surface2);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);font-weight:700;border-bottom:1px solid var(--border)}
+.tbl td{border-bottom:1px solid var(--border)}
+.tbl tr:hover td{background:var(--accent-bg)}
+
+/* controls */
+.btn{border-radius:10px;font-weight:600}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.06);background:var(--accent)}
+.pill{border-radius:999px;font-weight:600;letter-spacing:.01em}
+.chip,.subtab{border-radius:999px}
+.subtab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip.active{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.modal{border-radius:18px}
+.info-box{border-radius:12px}
+.chat-fab{background:var(--accent)!important;border-radius:16px!important;box-shadow:0 10px 24px rgba(13,148,136,.35)!important}
+.routing-node.rn-active{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.gantt-topbar{background:var(--nav);color:#E6EBF3}
+.gantt-topbar-title,.gantt-topbar-title span{color:#fff}
+
 </style>
 </head>
 <body>
@@ -153,7 +237,7 @@ textarea{resize:vertical;min-height:60px}
 </div>
 <script>
 window.onerror=function(msg,url,line){
-  console.error('WaypointError: '+msg+' at line '+line);
+  console.error('CadenceError: '+msg+' at line '+line);
   var el=document.getElementById('content');
   if(el&&!el.innerHTML){
     el.innerHTML='<div style="padding:40px;text-align:center"><div style="font-size:18px;font-weight:700;margin-bottom:10px">Something went wrong</div><div style="font-size:12px;color:var(--text2);margin-bottom:16px">'+msg+' (line '+line+')</div><button onclick="location.reload()" style="padding:10px 24px;font-size:13px;cursor:pointer">Reload</button></div>';
@@ -161,7 +245,7 @@ window.onerror=function(msg,url,line){
   return false;
 };
 'use strict';
-var STORAGE_KEY='waypoint_v4';
+var STORAGE_KEY='cadence_v4';
 var CODE_VERSION='v5.5';
 
 // Storage wrapper -- handles Chrome file:// localStorage restrictions
@@ -170,9 +254,9 @@ var _storageAvailable=false;
 (function(){
   try{
     if(typeof localStorage==='undefined')return;
-    localStorage.setItem('_waypoint_test','1');
-    var v=localStorage.getItem('_waypoint_test');
-    localStorage.removeItem('_waypoint_test');
+    localStorage.setItem('_cadence_test','1');
+    var v=localStorage.getItem('_cadence_test');
+    localStorage.removeItem('_cadence_test');
     if(v==='1')_storageAvailable=true;
   }catch(e){}
 })();
@@ -488,7 +572,7 @@ function save(){try{var p={};for(var k in D)p[k]=D[k];if(!D.snapshots)D.snapshot
         total:D.requests.length});
       if(p.snapshots.length>90)p.snapshots=p.snapshots.slice(-90);
     }p._codeVersion=CODE_VERSION;STORE.set(STORAGE_KEY,JSON.stringify(p));var el=document.getElementById('saved-ind');if(el){el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},1800)}}catch(e){console.warn('Save:',e)}}
-function loadData(){try{var raw=STORE.get(STORAGE_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||d.version!==4)return false;if(d._codeVersion&&d._codeVersion!==CODE_VERSION){console.log('Code version changed ('+(d._codeVersion||'old')+' -> '+CODE_VERSION+'), clearing');STORE.del(STORAGE_KEY);STORE.del('waypoint_skip_seed');return false}['teamMembers','requests','conversations','knowledgeBase','notifications'].forEach(function(k){if(Array.isArray(d[k]))D[k]=d[k]});if(d.clientTiers)D.clientTiers=d.clientTiers;if(d.aiMemory)D.aiMemory=d.aiMemory;if(d.snapshots)D.snapshots=d.snapshots;if(d.riskClients)D.riskClients=d.riskClients;if(d.capacityConfig)D.capacityConfig=d.capacityConfig;if(d.persona)D.persona=d.persona;if(d.config)D.config=d.config;return true}catch(e){return false}}
+function loadData(){try{var raw=STORE.get(STORAGE_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||d.version!==4)return false;if(d._codeVersion&&d._codeVersion!==CODE_VERSION){console.log('Code version changed ('+(d._codeVersion||'old')+' -> '+CODE_VERSION+'), clearing');STORE.del(STORAGE_KEY);STORE.del('cadence_skip_seed');return false}['teamMembers','requests','conversations','knowledgeBase','notifications'].forEach(function(k){if(Array.isArray(d[k]))D[k]=d[k]});if(d.clientTiers)D.clientTiers=d.clientTiers;if(d.aiMemory)D.aiMemory=d.aiMemory;if(d.snapshots)D.snapshots=d.snapshots;if(d.riskClients)D.riskClients=d.riskClients;if(d.capacityConfig)D.capacityConfig=d.capacityConfig;if(d.persona)D.persona=d.persona;if(d.config)D.config=d.config;return true}catch(e){return false}}
 function initData(){if(!D.teamMembers.length)D.teamMembers=JSON.parse(JSON.stringify(DEFAULT_MEMBERS));if(!D.clientTiers||!Object.keys(D.clientTiers).length)D.clientTiers=JSON.parse(JSON.stringify(DEFAULT_CLIENT_TIERS));
   // Ensure capacityConfig has all required fields (merge with defaults)
   var def=CAPACITY_CONFIG;var c=D.capacityConfig||{};
@@ -526,7 +610,7 @@ function renderSidebar(){
   var el=document.getElementById('sidebar');if(!el)return;var v=UI.view;var fl=fLvl();
   var inbox=D.requests.filter(function(r){return r.status==='received'}).length;
   var unreadNotifs=myNotifications().filter(function(n){return !n.read}).length;
-  var html='<div class="sb-brand"><a href="/" title="Waypoint home" style="color:inherit;text-decoration:none"><div class="sb-brand-name">Way<span>point</span></div></a></div>';
+  var html='<div class="sb-brand"><a href="/" title="Cadence home" style="color:inherit;text-decoration:none"><div class="sb-brand-name"><span class="cd-mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5c2-5 4-5 6 0s4 5 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>Cadence</div></a></div>';
   html+='<div class="sb-section">Workspace</div>';
   var sideItems=[{id:'queue',icon:'\u2261',label:pKey()==='member'?'My Tasks':'Team Queue',lvl:'essentials'}];
   if(fl!=='essentials')sideItems.push({id:'analytics',icon:'\u25a6',label:'Analytics',lvl:'operations'});
@@ -1060,7 +1144,7 @@ function simulateAging(r,daysBack){
 
 // Seed demo data
 function seedDemoData(){
-  if(STORE.get('waypoint_skip_seed'))return;
+  if(STORE.get('cadence_skip_seed'))return;
   if(D.requests.length>0)return;
   var sponsors=[
     'Acme Corporation','Meridian Health Systems','Pacific Northwest University','Sterling Financial Group',
@@ -2958,7 +3042,7 @@ function renderAdminTeams(el){
   document.getElementById('btn-csv-export').onclick=function(){
     var rows=[['Name','Team','TeamName','Role','Email'].join(',')];
     D.teamMembers.forEach(function(m){rows.push(['"'+m.name+'"',m.team,'"'+(TEAMS[m.team]?TEAMS[m.team].name:m.team)+'"',m.type,m.email||''].join(','))});
-    var blob=new Blob([rows.join('\n')],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='waypoint-members.csv';a.click();
+    var blob=new Blob([rows.join('\n')],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadence-members.csv';a.click();
     toast('Exported '+D.teamMembers.length+' members','success');
   };
   // CSV Import
@@ -3728,7 +3812,7 @@ function renderAdminSettings(el){
 
   document.getElementById('btn-save-keys').onclick=function(){var val=document.getElementById('ai-keys-input').value.trim();var keys=val.split('\n').map(function(k){return k.trim()}).filter(function(k){return k.length>10});if(!D.aiMemory)D.aiMemory={learnedRules:[],memberAffinity:{}};D.aiMemory.apiKeys=keys;save();toast(keys.length+' API key(s) saved','success')};
   document.getElementById('btn-export-json').onclick=function(){
-    var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='waypoint-backup-'+nowISO()+'.json';a.click();toast('Exported','success');
+    var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadence-backup-'+nowISO()+'.json';a.click();toast('Exported','success');
   };
   document.getElementById('btn-import-json').onclick=function(){
     var inp=document.createElement('input');inp.type='file';inp.accept='.json';
@@ -3748,7 +3832,7 @@ function renderAdminSettings(el){
   var pdBtn=document.getElementById('btn-populate-demo');
   if(pdBtn)pdBtn.onclick=function(){
     if(!confirm('Regenerate demo data? This replaces all current requests with a fresh demo set covering every team and request type. Your team / project-type / milestone configuration is kept.'))return;
-    STORE.del('waypoint_skip_seed');
+    STORE.del('cadence_skip_seed');
     D.requests=[];D.notifications=[];D.conversations=[];D.knowledgeBase=[];D.snapshots=[];D.riskClients=[];
     seedDemoData();
     toast('Demo data regenerated — '+D.requests.length+' requests across all teams','success');
@@ -3757,7 +3841,7 @@ function renderAdminSettings(el){
   var clrBtn=document.getElementById('btn-clear-requests');
   if(clrBtn)clrBtn.onclick=function(){
     if(!confirm('Clear ALL requests? This empties the queue (requests, notifications and conversations) so you can start entering real work.\n\nYour teams, workflows, stages, milestones and settings are kept, and demo data will NOT come back on reload.'))return;
-    STORE.set('waypoint_skip_seed','1'); // stop the seeder from repopulating on next load
+    STORE.set('cadence_skip_seed','1'); // stop the seeder from repopulating on next load
     D.requests=[];D.notifications=[];D.conversations=[];D.snapshots=[];
     UI.activeReqId=null;if(UI.view==='detail')UI.view='queue';
     save();render();
@@ -3766,7 +3850,7 @@ function renderAdminSettings(el){
 
   document.getElementById('btn-factory-reset').onclick=function(){
     if(!confirm('Factory Reset? This removes ALL data permanently.'))return;
-    STORE.set('waypoint_skip_seed','1');STORE.del(STORAGE_KEY);location.reload();
+    STORE.set('cadence_skip_seed','1');STORE.del(STORAGE_KEY);location.reload();
   };
 }
 
@@ -4321,7 +4405,7 @@ function getGeminiKey(){return "server"}
 function promptForApiKey(thenCall){
   openModal('Gemini API Key Required',
     '<div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.6">'+
-    'Waypointuses Google Gemini AI for analytics, chat, and recommendations. You need a free API key to use AI features.</div>'+
+    'Cadenceuses Google Gemini AI for analytics, chat, and recommendations. You need a free API key to use AI features.</div>'+
     '<div style="padding:10px 14px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:var(--r);margin-bottom:12px;font-size:11px;line-height:1.6">'+
     '<b>Get your free key in 30 seconds:</b><br>'+
     '1. Go to <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent);font-weight:600">aistudio.google.com/apikey</a><br>'+
@@ -4335,7 +4419,7 @@ function promptForApiKey(thenCall){
       var key=document.getElementById('api-key-input').value.trim();
       if(!key||key.length<10){toast('Enter a valid API key','warn');return false}
       if(document.getElementById('api-key-remember').checked){
-        try{localStorage.setItem('waypoint_gemini_key',key)}catch(e){}
+        try{localStorage.setItem('cadence_gemini_key',key)}catch(e){}
       }
       // Also save to session memory
       if(!D.aiMemory)D.aiMemory={learnedRules:[],memberAffinity:{}};
@@ -4802,7 +4886,7 @@ function renderGanttOverlay(){
 
   // === TOPBAR ===
   h+='<div class="gantt-topbar">';
-  h+='<div class="gantt-topbar-title">Way<span>point</span> Gantt</div>';
+  h+='<div class="gantt-topbar-title">Cadence <span>Gantt</span></div>';
   h+='<div class="gantt-filters">';
   [{k:'all',l:'All ('+totalActive+')'},{k:'cp',l:'Critical ('+cpCount+')'},{k:'breached',l:'Breached ('+breachedCount+')'},{k:'atrisk',l:'At Risk ('+atRiskCount+')'}].forEach(function(f){h+='<button class="gantt-filter'+(f.k===_ganttState.filter?' active':'')+'" data-gf="'+f.k+'">'+f.l+'</button>'});
   h+='</div>';
@@ -5358,7 +5442,7 @@ function renderAIChat(el){
     D.conversations.push({role:'user',text:text,time:new Date().toLocaleString()});
     save();render();
     // Build deep context + conversation history
-    var systemCtx='You are WaypointAI, the operations intelligence assistant for Plan Services (Implementation division). '+
+    var systemCtx='You are CadenceAI, the operations intelligence assistant for Plan Services (Implementation division). '+
       'You have COMPLETE access to all real-time operational data: every request, every team member, capacity, SLA status, routing paths, critical path, workload distribution, and predictive timelines. '+
       'You are the leader\'s right hand — proactive, specific, and actionable.\n\n'+
       'YOUR CAPABILITIES:\n'+
@@ -6182,7 +6266,7 @@ function renderAIComposer(el){
         var cc=document.getElementById('compose-cc').value.trim();
         // Extract subject from draft (first line starting with Subject:)
         var subjectMatch=draft.match(/Subject:\s*(.+)/i);
-        var subject=subjectMatch?subjectMatch[1].trim():'WaypointCommunication';
+        var subject=subjectMatch?subjectMatch[1].trim():'CadenceCommunication';
         // Extract body (everything after the subject line)
         var body=draft.replace(/^Subject:.+\n?/im,'').trim();
         // Build mailto link
@@ -6673,7 +6757,7 @@ function boot(){try{
   }
   initData();
   // If no data was loaded (fresh install or version change), clear the skip flag so seed runs
-  if(!loaded){STORE.del('waypoint_skip_seed')}
+  if(!loaded){STORE.del('cadence_skip_seed')}
   if(D.requests.length===0)seedDemoData();
   // Seed risk clients if empty
   // Seed quality scores for closed/advanced requests
@@ -6703,7 +6787,7 @@ function boot(){try{
   });
   save();
   render();
-  console.log('Waypoint '+CODE_VERSION+' -- '+D.teamMembers.length+' members, '+D.requests.length+' requests, '+Object.keys(D.clientTiers).length+' tiers');
+  console.log('Cadence '+CODE_VERSION+' -- '+D.teamMembers.length+' members, '+D.requests.length+' requests, '+Object.keys(D.clientTiers).length+' tiers');
 }catch(bootErr){console.error('BOOT ERROR:',bootErr);var ec=document.getElementById('content');if(ec)ec.innerHTML='<div style="padding:40px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--red);margin-bottom:10px">Boot Error</div><div style="font-size:12px;margin-bottom:8px">'+esc(bootErr.message)+'</div><div style="font-size:11px;color:var(--text3)">Try: Clear browser data, or use Edge/Firefox</div><br><button onclick="location.reload()" style="padding:8px 20px;cursor:pointer">Reload</button></div>'}
 }
 function _deepLink(){try{var q=new URLSearchParams(location.search);var as=q.get('as');
@@ -6732,7 +6816,7 @@ function toggleChatPopup(){
     var inp=document.getElementById('chat-popup-input');var text=inp.value.trim();if(!text)return;
     D.conversations.push({role:'user',text:text,time:new Date().toLocaleString()});
     save();toggleChatPopup();toggleChatPopup();
-    var ctx='You are WaypointAI, the operations intelligence assistant for Plan Services. You have complete real-time access to all requests, teams, members, capacity, SLA, routing paths, and predictive data. Be specific with IDs, names, numbers. When asked about features like Gantt charts, explain what they show. Give actionable recommendations.\n\n'+buildSystemContext()+'\nUser: '+text;
+    var ctx='You are CadenceAI, the operations intelligence assistant for Plan Services. You have complete real-time access to all requests, teams, members, capacity, SLA, routing paths, and predictive data. Be specific with IDs, names, numbers. When asked about features like Gantt charts, explain what they show. Give actionable recommendations.\n\n'+buildSystemContext()+'\nUser: '+text;
     callGemini(ctx,function(r){D.conversations.push({role:'assistant',text:r,time:new Date().toLocaleString()});save();if(document.getElementById('chat-popup-root').innerHTML){toggleChatPopup();toggleChatPopup()}},
     function(e){D.conversations.push({role:'assistant',text:'Error: '+e,time:new Date().toLocaleString()});save();if(document.getElementById('chat-popup-root').innerHTML){toggleChatPopup();toggleChatPopup()}});
   }
@@ -6799,7 +6883,7 @@ function wtHL(sel){
 
 var WT_STEPS=[
 // ═══ WELCOME ═══
-{section:'Welcome',dur:8,title:'Welcome to Waypoint',
+{section:'Welcome',dur:8,title:'Welcome to Cadence',
  setup:function(){D.persona='leader_tm_l1';UI.view='queue';UI.queueView='table';UI.queueFilter='active';render()},
  text:'Interactive tour — the app is fully usable. Click, scroll, explore. Use ◀▶ below to navigate.'},
 

@@ -1,8 +1,8 @@
 {
-  "name": "waypoint",
+  "name": "cadence",
   "version": "1.0.0",
   "private": true,
-  "description": "Waypoint: workflow, SLA and risk platform for operations teams. Portfolio demo by Ujjawal Agarwal.",
+  "description": "Cadence: workflow, SLA and risk platform for operations teams. Portfolio demo by Ujjawal Agarwal.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

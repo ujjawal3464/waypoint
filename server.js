@@ -1,4 +1,4 @@
-// Waypoint demo server: static pages + a small AI proxy so no API key ever reaches the browser.
+// Cadence demo server: static pages + a small AI proxy so no API key ever reaches the browser.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -60,4 +60,4 @@ http.createServer((req, res) => {
     if (err) return fs.readFile(path.join(PUBLIC, 'index.html'), (e2, d2) => send(res, e2 ? 404 : 200, e2 ? 'Not found' : d2, 'text/html; charset=utf-8'));
     send(res, 200, data, TYPES[path.extname(full)] || 'application/octet-stream');
   });
-}).listen(PORT, '0.0.0.0', () => console.log(`Waypoint running on :${PORT} (AI ${KEY ? 'on' : 'off'})`));
+}).listen(PORT, '0.0.0.0', () => console.log(`Cadence running on :${PORT} (AI ${KEY ? 'on' : 'off'})`));

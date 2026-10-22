@@ -1,8 +1,8 @@
 {
-  "name": "cadence",
+  "name": "flowops",
   "version": "1.0.0",
   "private": true,
-  "description": "Cadence: workflow, SLA and risk platform for operations teams. Portfolio demo by Ujjawal Agarwal.",
+  "description": "FlowOps: workflow, SLA and risk platform for operations teams. Portfolio demo by Ujjawal Agarwal.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

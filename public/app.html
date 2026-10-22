@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Cadence</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>FlowOps</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--surface2:#f0efed;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.15);--text:#1a1a1a;--text2:#6e6e6a;--text3:#a3a39f;--accent:#1d4ed8;--accent-bg:#eef2ff;--green:#15803d;--green-bg:#f0fdf4;--amber:#b45309;--amber-bg:#fffbeb;--red:#b91c1c;--red-bg:#fef2f2;--purple:#6d28d9;--purple-bg:#f5f3ff;--cyan:#0891b2;--cyan-bg:#ecfeff;--pink:#be185d;--pink-bg:#fdf2f8;--teal:#0d9488;--teal-bg:#f0fdfa;--shadow:0 1px 3px rgba(0,0,0,.05);--shadow2:0 8px 30px rgba(0,0,0,.08);--r:8px;--r2:14px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Consolas,monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#111110;--surface:#1c1c1a;--surface2:#252523;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);--text:#ededeb;--text2:#9a9a96;--text3:#5c5c58;--accent:#6d9fff;--accent-bg:rgba(109,159,255,.1);--green:#4ade80;--green-bg:rgba(74,222,128,.07);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.07);--red:#f87171;--red-bg:rgba(248,113,113,.07);--purple:#a78bfa;--purple-bg:rgba(167,139,250,.07);--cyan:#22d3ee;--cyan-bg:rgba(34,211,238,.07);--pink:#f472b6;--pink-bg:rgba(244,114,182,.07);--teal:#2dd4bf;--teal-bg:rgba(45,212,191,.07)}}
@@ -137,7 +137,7 @@ textarea{resize:vertical;min-height:60px}
 .gantt-tooltip-row{display:flex;justify-content:space-between;gap:12px}
 .gantt-tooltip-label{color:#888}
 
-/* ===== Cadence theme layer: overrides the original look, logic untouched ===== */
+/* ===== FlowOps theme layer: overrides the original look, logic untouched ===== */
 :root{
   --bg:#F3F5F8;--surface:#FFFFFF;--surface2:#EEF1F5;--border:#E3E7EE;--border2:#CBD3DE;
   --text:#0F172A;--text2:#516079;--text3:#8C98AC;
@@ -237,7 +237,7 @@ html,body{font-family:var(--font);letter-spacing:-.005em}
 </div>
 <script>
 window.onerror=function(msg,url,line){
-  console.error('CadenceError: '+msg+' at line '+line);
+  console.error('FlowOpsError: '+msg+' at line '+line);
   var el=document.getElementById('content');
   if(el&&!el.innerHTML){
     el.innerHTML='<div style="padding:40px;text-align:center"><div style="font-size:18px;font-weight:700;margin-bottom:10px">Something went wrong</div><div style="font-size:12px;color:var(--text2);margin-bottom:16px">'+msg+' (line '+line+')</div><button onclick="location.reload()" style="padding:10px 24px;font-size:13px;cursor:pointer">Reload</button></div>';
@@ -610,7 +610,7 @@ function renderSidebar(){
   var el=document.getElementById('sidebar');if(!el)return;var v=UI.view;var fl=fLvl();
   var inbox=D.requests.filter(function(r){return r.status==='received'}).length;
   var unreadNotifs=myNotifications().filter(function(n){return !n.read}).length;
-  var html='<div class="sb-brand"><a href="/" title="Cadence home" style="color:inherit;text-decoration:none"><div class="sb-brand-name"><span class="cd-mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5c2-5 4-5 6 0s4 5 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>Cadence</div></a></div>';
+  var html='<div class="sb-brand"><a href="/" title="FlowOps home" style="color:inherit;text-decoration:none"><div class="sb-brand-name"><span class="cd-mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5c2-5 4-5 6 0s4 5 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>FlowOps</div></a></div>';
   html+='<div class="sb-section">Workspace</div>';
   var sideItems=[{id:'queue',icon:'\u2261',label:pKey()==='member'?'My Tasks':'Team Queue',lvl:'essentials'}];
   if(fl!=='essentials')sideItems.push({id:'analytics',icon:'\u25a6',label:'Analytics',lvl:'operations'});
@@ -3042,7 +3042,7 @@ function renderAdminTeams(el){
   document.getElementById('btn-csv-export').onclick=function(){
     var rows=[['Name','Team','TeamName','Role','Email'].join(',')];
     D.teamMembers.forEach(function(m){rows.push(['"'+m.name+'"',m.team,'"'+(TEAMS[m.team]?TEAMS[m.team].name:m.team)+'"',m.type,m.email||''].join(','))});
-    var blob=new Blob([rows.join('\n')],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadence-members.csv';a.click();
+    var blob=new Blob([rows.join('\n')],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='flowops-members.csv';a.click();
     toast('Exported '+D.teamMembers.length+' members','success');
   };
   // CSV Import
@@ -3812,7 +3812,7 @@ function renderAdminSettings(el){
 
   document.getElementById('btn-save-keys').onclick=function(){var val=document.getElementById('ai-keys-input').value.trim();var keys=val.split('\n').map(function(k){return k.trim()}).filter(function(k){return k.length>10});if(!D.aiMemory)D.aiMemory={learnedRules:[],memberAffinity:{}};D.aiMemory.apiKeys=keys;save();toast(keys.length+' API key(s) saved','success')};
   document.getElementById('btn-export-json').onclick=function(){
-    var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadence-backup-'+nowISO()+'.json';a.click();toast('Exported','success');
+    var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='flowops-backup-'+nowISO()+'.json';a.click();toast('Exported','success');
   };
   document.getElementById('btn-import-json').onclick=function(){
     var inp=document.createElement('input');inp.type='file';inp.accept='.json';
@@ -4405,7 +4405,7 @@ function getGeminiKey(){return "server"}
 function promptForApiKey(thenCall){
   openModal('Gemini API Key Required',
     '<div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.6">'+
-    'Cadenceuses Google Gemini AI for analytics, chat, and recommendations. You need a free API key to use AI features.</div>'+
+    'FlowOpsuses Google Gemini AI for analytics, chat, and recommendations. You need a free API key to use AI features.</div>'+
     '<div style="padding:10px 14px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:var(--r);margin-bottom:12px;font-size:11px;line-height:1.6">'+
     '<b>Get your free key in 30 seconds:</b><br>'+
     '1. Go to <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent);font-weight:600">aistudio.google.com/apikey</a><br>'+
@@ -4886,7 +4886,7 @@ function renderGanttOverlay(){
 
   // === TOPBAR ===
   h+='<div class="gantt-topbar">';
-  h+='<div class="gantt-topbar-title">Cadence <span>Gantt</span></div>';
+  h+='<div class="gantt-topbar-title">FlowOps <span>Gantt</span></div>';
   h+='<div class="gantt-filters">';
   [{k:'all',l:'All ('+totalActive+')'},{k:'cp',l:'Critical ('+cpCount+')'},{k:'breached',l:'Breached ('+breachedCount+')'},{k:'atrisk',l:'At Risk ('+atRiskCount+')'}].forEach(function(f){h+='<button class="gantt-filter'+(f.k===_ganttState.filter?' active':'')+'" data-gf="'+f.k+'">'+f.l+'</button>'});
   h+='</div>';
@@ -5442,7 +5442,7 @@ function renderAIChat(el){
     D.conversations.push({role:'user',text:text,time:new Date().toLocaleString()});
     save();render();
     // Build deep context + conversation history
-    var systemCtx='You are CadenceAI, the operations intelligence assistant for Plan Services (Implementation division). '+
+    var systemCtx='You are FlowOpsAI, the operations intelligence assistant for Plan Services (Implementation division). '+
       'You have COMPLETE access to all real-time operational data: every request, every team member, capacity, SLA status, routing paths, critical path, workload distribution, and predictive timelines. '+
       'You are the leader\'s right hand — proactive, specific, and actionable.\n\n'+
       'YOUR CAPABILITIES:\n'+
@@ -6266,7 +6266,7 @@ function renderAIComposer(el){
         var cc=document.getElementById('compose-cc').value.trim();
         // Extract subject from draft (first line starting with Subject:)
         var subjectMatch=draft.match(/Subject:\s*(.+)/i);
-        var subject=subjectMatch?subjectMatch[1].trim():'CadenceCommunication';
+        var subject=subjectMatch?subjectMatch[1].trim():'FlowOpsCommunication';
         // Extract body (everything after the subject line)
         var body=draft.replace(/^Subject:.+\n?/im,'').trim();
         // Build mailto link
@@ -6787,7 +6787,7 @@ function boot(){try{
   });
   save();
   render();
-  console.log('Cadence '+CODE_VERSION+' -- '+D.teamMembers.length+' members, '+D.requests.length+' requests, '+Object.keys(D.clientTiers).length+' tiers');
+  console.log('FlowOps '+CODE_VERSION+' -- '+D.teamMembers.length+' members, '+D.requests.length+' requests, '+Object.keys(D.clientTiers).length+' tiers');
 }catch(bootErr){console.error('BOOT ERROR:',bootErr);var ec=document.getElementById('content');if(ec)ec.innerHTML='<div style="padding:40px;text-align:center"><div style="font-size:18px;font-weight:700;color:var(--red);margin-bottom:10px">Boot Error</div><div style="font-size:12px;margin-bottom:8px">'+esc(bootErr.message)+'</div><div style="font-size:11px;color:var(--text3)">Try: Clear browser data, or use Edge/Firefox</div><br><button onclick="location.reload()" style="padding:8px 20px;cursor:pointer">Reload</button></div>'}
 }
 function _deepLink(){try{var q=new URLSearchParams(location.search);var as=q.get('as');
@@ -6816,7 +6816,7 @@ function toggleChatPopup(){
     var inp=document.getElementById('chat-popup-input');var text=inp.value.trim();if(!text)return;
     D.conversations.push({role:'user',text:text,time:new Date().toLocaleString()});
     save();toggleChatPopup();toggleChatPopup();
-    var ctx='You are CadenceAI, the operations intelligence assistant for Plan Services. You have complete real-time access to all requests, teams, members, capacity, SLA, routing paths, and predictive data. Be specific with IDs, names, numbers. When asked about features like Gantt charts, explain what they show. Give actionable recommendations.\n\n'+buildSystemContext()+'\nUser: '+text;
+    var ctx='You are FlowOpsAI, the operations intelligence assistant for Plan Services. You have complete real-time access to all requests, teams, members, capacity, SLA, routing paths, and predictive data. Be specific with IDs, names, numbers. When asked about features like Gantt charts, explain what they show. Give actionable recommendations.\n\n'+buildSystemContext()+'\nUser: '+text;
     callGemini(ctx,function(r){D.conversations.push({role:'assistant',text:r,time:new Date().toLocaleString()});save();if(document.getElementById('chat-popup-root').innerHTML){toggleChatPopup();toggleChatPopup()}},
     function(e){D.conversations.push({role:'assistant',text:'Error: '+e,time:new Date().toLocaleString()});save();if(document.getElementById('chat-popup-root').innerHTML){toggleChatPopup();toggleChatPopup()}});
   }
@@ -6883,7 +6883,7 @@ function wtHL(sel){
 
 var WT_STEPS=[
 // ═══ WELCOME ═══
-{section:'Welcome',dur:8,title:'Welcome to Cadence',
+{section:'Welcome',dur:8,title:'Welcome to FlowOps',
  setup:function(){D.persona='leader_tm_l1';UI.view='queue';UI.queueView='table';UI.queueFilter='active';render()},
  text:'Interactive tour — the app is fully usable. Click, scroll, explore. Use ◀▶ below to navigate.'},
 

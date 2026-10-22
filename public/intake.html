@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CadenceIntake · Plan Services</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>FlowOpsIntake · Plan Services</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#f7f7f5;--surface:#fff;--surface2:#f0efed;--border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.15);--text:#1a1a1a;--text2:#6e6e6a;--text3:#a3a39f;--accent:#1d4ed8;--accent-bg:#eef2ff;--green:#15803d;--green-bg:#f0fdf4;--amber:#b45309;--amber-bg:#fffbeb;--red:#b91c1c;--red-bg:#fef2f2;--purple:#6d28d9;--purple-bg:#f5f3ff;--cyan:#0891b2;--cyan-bg:#ecfeff;--pink:#be185d;--pink-bg:#fdf2f8;--shadow:0 1px 3px rgba(0,0,0,.05);--shadow2:0 8px 30px rgba(0,0,0,.08);--r:8px;--r2:14px;--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Consolas,monospace}
 @media(prefers-color-scheme:dark){:root{--bg:#111110;--surface:#1c1c1a;--surface2:#252523;--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);--text:#ededeb;--text2:#9a9a96;--text3:#5c5c58;--accent:#6d9fff;--accent-bg:rgba(109,159,255,.1);--green:#4ade80;--green-bg:rgba(74,222,128,.07);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.07);--red:#f87171;--red-bg:rgba(248,113,113,.07);--purple:#a78bfa;--purple-bg:rgba(167,139,250,.07);--cyan:#22d3ee;--cyan-bg:rgba(34,211,238,.07);--pink:#f472b6;--pink-bg:rgba(244,114,182,.07)}}
@@ -139,7 +139,7 @@ html,body{font-family:var(--font)}
 <div id="toast-area"></div>
 <div class="page">
   <div class="header">
-    <h1><a href="/" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="cd-mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5c2-5 4-5 6 0s4 5 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>Cadence</a> <span>Intake</span></h1>
+    <h1><a href="/" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="cd-mark"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5c2-5 4-5 6 0s4 5 6 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>FlowOps</a> <span>Intake</span></h1>
     <p>Plan Services · Implementation Request Submission</p>
   </div>
   <div class="igo-bar unknown" id="igo-bar">
@@ -332,7 +332,7 @@ function render(){
   // Summary panel
   html+='<div id="summary-panel" style="margin-bottom:14px"></div>';
   html+='<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-primary" id="btn-submit" style="padding:12px 40px;font-size:14px">Submit Request</button></div>';
-  html+='<div class="auto-save">Shares data with Cadence via localStorage (cadence_v4)</div>';
+  html+='<div class="auto-save">Shares data with FlowOps via localStorage (cadence_v4)</div>';
   html+='</div></div>';
 
   el.innerHTML=html;
